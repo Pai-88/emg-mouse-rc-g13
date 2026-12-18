@@ -36,7 +36,7 @@ Every 10 ms each channel is read (one discarded read, then 8 averaged), its rest
 
 ## Safety
 
-Never connect the circuit to a person while anything in the loop is mains-powered without isolation. Each electrode lead has 440 kohm in series and the reference has 2 Mohm, limiting fault current. The D2 link is a kill switch.
+Each electrode lead has 440 kohm in series and the reference has 2 Mohm, limiting fault current. The D2 link is a kill switch, the laptop ran on battery, and all electrodes stayed on one arm. The boards were powered from a 5 V mains adapter feeding the DC-DC that makes +/-12 V; that adapter is not medical grade and its isolation was not measured, so use battery power for any session on a person.
 
 ## AI use
 
