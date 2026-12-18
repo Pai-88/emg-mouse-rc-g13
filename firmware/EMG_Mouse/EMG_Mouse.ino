@@ -5,13 +5,13 @@
 // ================= TUNE THESE =================
 //                      A0      A1      A2      A3      A4
 //                     CLICK   RIGHT   LEFT    UP      DOWN
-const bool  USE[5]      = {1,      1,      1,      1,      1};     // 0 = switch a channel off
-const float GAIN[5]     = {1.0,    2.0,    1.0,    1.0,    2.5};   // higher = easier to trigger
-const float MIN_RISE[5] = {40,     20,     40,     40,     20};    // higher = ignores more noise
+const bool  USE[5]      = {0,      1,      1,      1,      1};     // 0 = switch a channel off
+const float GAIN[5]     = {1.0,    1.6,    0.7,    1.4,    1.4};   // higher = easier to trigger
+const float MIN_RISE[5] = {40,     20,     40,     30,     20};    // higher = ignores more noise
 const float MIN_PEAK[5] = {120,    30,     120,    120,     60};   // lower = faster
 const float MAX_PEAK[5] = {600,    90,    600,    600,    120};   // limit after a spike
-const float CURSOR_SPEED[5] = {0,      22.0,    12.0,    10.0,    10.0};   // cursor speed
-const float ON = 0.35;       // how hard to squeeze to start
+const float CURSOR_SPEED[5] = {0,      12.0,    10.0,    10.0,    10.0};   // cursor speed
+const float ON = 0.35;       // how hard 2 squeeze to start
 const float OFF = 0.20;      // lower = holds on longer (keep below ON)
 const float SMOOTH = 0.08;   // higher = snappier, lower = smoother
 const float RIGHT_BIAS = 0.6;  // lower if right drifts left, higher if left goes right
