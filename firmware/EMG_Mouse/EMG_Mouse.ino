@@ -10,8 +10,11 @@ const uint8_t ACT = 3;                 // 3 = left, right, click.  4 adds up.  5
 const uint8_t KILL_PIN = 2;
 const char *NAME[5] = {"LEFT", "RIGHT", "CLICK", "UP", "DOWN"};
 float rest[CH], sm[CH], tpl[ACT][CH], len[ACT];
-float speedMax = 2.5f, frac = 0;
-const float ON = 0.45f, OFF = 0.30f;   // fraction of your calibration squeeze needed to start / stop
+float speedMax = 2.5f;
+float vx = 0, vy = 0, fx = 0, fy = 0;  // cursor velocity, and the part of a pixel not yet sent
+const float ON = 0.45f, OFF = 0.22f;   // fraction of your calibration squeeze needed to start / stop
+const float SIGNAL_SMOOTH = 0.08f;     // smaller = steadier but slower to react
+const float MOVE_SMOOTH = 0.08f;       // smaller = softer start and stop
 int8_t active = -1;
 uint8_t clickN = 0;
 bool ready = false, held = false;
@@ -25,7 +28,7 @@ float readPin(uint8_t p) {
 
 void releaseAll() {
   if (held) Mouse.release(MOUSE_LEFT);
-  held = false; active = -1; clickN = 0; frac = 0;
+  held = false; active = -1; clickN = 0; vx = vy = fx = fy = 0;
 }
 
 // Average all channels over the last 2 s of a 3 s hold.
@@ -106,7 +109,7 @@ void loop() {
   for (uint8_t i = 0; i < CH; ++i) {
     const float raw = readPin(PINS[i]);
     const float v = raw > rest[i] ? raw - rest[i] : 0;
-    sm[i] += 0.25f * (v - sm[i]);
+    sm[i] += SIGNAL_SMOOTH * (v - sm[i]);
     q += sm[i] * sm[i];
     // Follow slow drift of the resting level, only while nothing is active.
     if (active < 0) rest[i] += (raw < rest[i] ? 0.02f : 0.0004f) * (raw - rest[i]);
@@ -131,13 +134,21 @@ void loop() {
   if (!held && clickN >= 4 && armed) { Mouse.press(MOUSE_LEFT); held = true; }
   if (held && (active != 2 || !armed)) { Mouse.release(MOUSE_LEFT); held = false; }
 
+  float tx = 0, ty = 0;                                   // the velocity we are heading for
   if (armed && active >= 0 && active != 2) {
-    const float u = constrain((level - OFF) / (1.0f - OFF), 0.15f, 1.0f);
-    frac += speedMax * u;
-    const int d = (int)frac;
-    frac -= d;
-    if (d) Mouse.move(active == 0 ? -d : active == 1 ? d : 0, active == 3 ? -d : active == 4 ? d : 0, 0);
-  } else frac = 0;
+    const float u = constrain((level - OFF) / (1.0f - OFF), 0.15f, 1.0f) * speedMax;
+    if (active == 0) tx = -u;
+    if (active == 1) tx = u;
+    if (active == 3) ty = -u;
+    if (active == 4) ty = u;
+  }
+  vx += MOVE_SMOOTH * (tx - vx);                          // glide towards it instead of jumping
+  vy += MOVE_SMOOTH * (ty - vy);
+  if (!armed || active == 2) vx = vy = fx = fy = 0;       // stop dead to click or disarm
+  fx += vx; fy += vy;
+  const int dx = (int)fx, dy = (int)fy;
+  fx -= dx; fy -= dy;
+  if (dx || dy) Mouse.move(dx, dy, 0);
 
   if (millis() - printed > 250) {
     printed = millis();
