@@ -1,0 +1,43 @@
+# EMG mouse: 5 degrees of freedom from one arm
+
+MPHY0010 Scenario 4 "Regaining Control", group RC Dec G13 (Paing Hein Htet, Soby Elankeeran, Ewa Buslowska), 14 to 18 Dec 2026.
+
+Surface EMG from five arm muscles drives a computer mouse: up, down, left, right and click. Each muscle has its own analogue channel (INA129 in-amp, TL084 gain and filtering, precision full-wave rectifier, 3.6 Hz envelope). An Arduino Leonardo reads the five envelopes and acts as a USB mouse.
+
+## Repository
+
+| Folder | What is in it |
+|---|---|
+| `firmware/EMG_Mouse/` | Demo firmware (Arduino IDE sketch). The commit history shows each version from 2 channels to the final 5-channel version. |
+| `firmware/tests/` | Test sketches: read all pins as volts, test one channel at a time. |
+| `hardware/` | KiCad schematic of all five channels (Rev D) and a PDF of it. |
+| `docs/` | Firmware flowchart, signals-and-systems figures, control block diagrams, bench results. |
+
+## Channels (firmware order)
+
+| Pin | Action | Muscle |
+|---|---|---|
+| A0 | Left click | Biceps |
+| A1 | Cursor right | Wrist flexors |
+| A2 | Cursor left | Wrist extensors |
+| A3 | Cursor up | Trapezius |
+| A4 | Cursor down | Triceps |
+
+## Using the firmware
+
+1. Open `firmware/EMG_Mouse/EMG_Mouse.ino` in the Arduino IDE, board "Arduino Leonardo", and upload.
+2. Relax for 2 s after upload or reset: the sketch measures each channel's rest level.
+3. Short D2 to GND to arm the mouse. Remove the link to stop it at once.
+4. Tune with the table at the top of the sketch (one column per channel: click, right, left, up, down). The Serial Monitor (115200 baud) prints the five smoothed values and the active channel every 250 ms.
+
+## How the firmware works
+
+Every 10 ms each channel is read (one discarded read, then 8 averaged), its rest level is subtracted, and it is smoothed with an exponential moving average. Each channel is divided by that muscle's own recent best squeeze, so all five share a 0 to 1 scale. The strongest channel above the on threshold wins, with hysteresis (on 0.35, off 0.20). The biceps channel presses the button after 40 ms; the others move the cursor at a speed proportional to the squeeze. See `docs/firmware_flowchart.png`.
+
+## Safety
+
+Never connect the circuit to a person while anything in the loop is mains-powered without isolation. Each electrode lead has 440 kohm in series and the reference has 2 Mohm, limiting fault current. The D2 link is a kill switch.
+
+## AI use
+
+Category 2 (UCL). The firmware was written with help from Claude (Anthropic), which also ran the circuit simulations and drew the figures. The group chose the design, built and tested the hardware, and tuned the firmware.
