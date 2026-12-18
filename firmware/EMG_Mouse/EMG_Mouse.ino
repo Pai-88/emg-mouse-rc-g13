@@ -6,15 +6,16 @@
 //                      A0      A1      A2      A3      A4
 //                     CLICK   RIGHT   LEFT    UP      DOWN
 const bool  USE[5]      = {1,      1,      1,      1,      1};     // 0 = switch a channel off
-const float GAIN[5]     = {1.0,    2.0,    1.0,    1.0,    1.0};   // higher = easier to trigger
-const float MIN_RISE[5] = {40,     20,     40,     40,     40};    // higher = ignores more noise
-const float MIN_PEAK[5] = {120,    60,     120,    120,    120};   // lower = faster
-const float MAX_PEAK[5] = {600,    120,    600,    600,    600};   // limit after a spike
-const float CURSOR_SPEED[5] = {0,      8.0,    4.0,    4.0,    4.0};   // cursor speed
+const float GAIN[5]     = {1.0,    2.0,    1.0,    1.0,    2.5};   // higher = easier to trigger
+const float MIN_RISE[5] = {40,     20,     40,     40,     20};    // higher = ignores more noise
+const float MIN_PEAK[5] = {120,    30,     120,    120,     60};   // lower = faster
+const float MAX_PEAK[5] = {600,    90,    600,    600,    120};   // limit after a spike
+const float CURSOR_SPEED[5] = {0,      22.0,    12.0,    10.0,    10.0};   // cursor speed
 const float ON = 0.35;       // how hard to squeeze to start
 const float OFF = 0.20;      // lower = holds on longer (keep below ON)
 const float SMOOTH = 0.08;   // higher = snappier, lower = smoother
 const float RIGHT_BIAS = 0.6;  // lower if right drifts left, higher if left goes right
+const float MAX_HOLD = 4.0;  // seconds on non-stop before it is treated as stuck and re-zeroed
 // ==============================================
 
 const uint8_t PINS[5] = {A0, A1, A2, A3, A4};
@@ -23,6 +24,7 @@ float rest[5], sm[5], peak[5];
 float vx = 0, fx = 0, vy = 0, fy = 0;
 int8_t active = -1;
 uint8_t clickN = 0;
+uint16_t onFor = 0;          // ticks the same channel has stayed on
 bool held = false;
 
 float readPin(uint8_t p) {
@@ -55,6 +57,7 @@ void loop() {
     const float v = (USE[i] && raw > rest[i]) ? raw - rest[i] : 0;
     sm[i] += 0.08f * (v * GAIN[i] - sm[i]);
     if (active < 0) rest[i] += (raw < rest[i] ? 0.02f : 0.0004f) * (raw - rest[i]);
+    if (i == active && onFor > MAX_HOLD * 100) rest[i] += 0.01f * (raw - rest[i]);
     peak[i] = min(max(max(peak[i] * 0.9995f, sm[i]), MIN_PEAK[i]), MAX_PEAK[i]);
     score[i] = sm[i] > MIN_RISE[i] ? sm[i] / peak[i] : 0;
   }
@@ -70,6 +73,8 @@ void loop() {
     const float s = score[i] + (active == i ? 0.1f : 0);
     if (score[i] > (active == i ? OFF : ON) && s > top) { top = s; best = i; }
   }
+  if (best >= 0 && best == active) { if (onFor < 60000) ++onFor; }
+  else onFor = 0;
   active = best;
 
   const bool armed = digitalRead(2) == LOW;
