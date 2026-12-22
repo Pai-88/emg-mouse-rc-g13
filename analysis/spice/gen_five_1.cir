@@ -1,0 +1,44 @@
+* five_1: one channel, Rev D
+.param vC1=9.6049532e-07
+.param vC10=1.995858e-10
+.param vC19=1.0388986e-06
+.param vC2=2.1102256e-09
+.param vC20=9.2983343e-08
+.param vC3=4.7581803e-08
+.param vC4=9.8637146e-10
+.param vC5=9.9409023e-09
+.param vC8=1.048755e-11
+.param vC9=9.6981411e-12
+.param vR1a=218765.12
+.param vR1b=219617.25
+.param vR21=10084.674
+.param vR22=9906.1186
+.param vR23=218334.18
+.param vR24=218820.39
+.param vR25=220628.75
+.param vR26=218838.11
+.param vR27=222054.21
+.param vR2a=222097.2
+.param vR2b=218191.16
+.param vR3=9151.5478
+.param vR4=119753.52
+.param vR5=10078.818
+.param vR6=118915.62
+.param vR7=14983.52
+.param vR8=32700.952
+.param gina=5.902404 cstray=10p vos2=3m vos3=-3m vos4=3m vos5=3m
+.include channel_revD.inc
+Vnoise nz 0 DC 0 TRNOISE(1m 0.5m 0 0)
+Vgate g 0 PWL(0 0.12 11.8 0.12 11.95 1 12.6 1 12.75 0.12)
+Bsig ep_e em_e V = v(nz)*v(g)
+Vcm em_e 0 0
+.tran 100u 14 0 100u
+.control
+set wr_singlescale
+set rndseed=101
+run
+linearize v(a0)
+wrdata out/five_1.txt v(a0)
+quit
+.endc
+.end

@@ -1,0 +1,10 @@
+Gain at 100 Hz: nominal 920, 99% of builds 891 to 949
+Low corner (Hz): nominal 16.8, 99% of builds 15.2 to 18.6
+High corner (Hz): nominal 486, 99% of builds 455 to 516
+Envelope corner (Hz): nominal 3.62, 99% of builds 3.28 to 4.02
+Most influence on Gain at 100 Hz: R6 (0.45), R4 (0.43), R5 (-0.43)
+Most influence on Low corner (Hz): C1 (-0.99), R3 (-0.12), C3 (0.06)
+Most influence on High corner (Hz): C4 (-0.67), C2 (-0.63), C3 (0.25)
+Five-channel mismatch: median 3.8%, 95% of sets below 6.3%. The firmware divides each channel by its own peak, which removes this.
+Driven right leg over 10,000 loops (body and electrode ranges ASSUMED): phase margin median 35, lowest 18 deg; 0 unstable; extra 50 Hz rejection median 23 dB
+Check: 25 random builds in ngspice against the formula, largest difference below 1 kHz 0.05 dB

@@ -1,0 +1,3 @@
+Firmware diagram against the full sketch simulation: final cursor 1210 and 1215 px
+Driven right leg (body and electrodes ASSUMED): crossover 565 Hz, phase margin 36.9 deg, unstable at 16.4 times the gain (24.3 dB, 2.02 kHz). Body voltage at 50 Hz 435 mV with a plain reference, 30.7 mV driven
+User in the loop (human model ASSUMED): lags add up to 484 ms, cursor wobbles at 0.53 Hz if the user reacts at 0.0032 of full squeeze per px

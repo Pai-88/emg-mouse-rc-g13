@@ -1,3 +1,13 @@
-.DS_Store
+*.asv
+*.autosave
 *.bak*
+*.blend1
+*.blend2
+*.erc
+*.slxc
+.DS_Store
 .pio/
+__pycache__/
+analysis/spice/out/
+skidl_REPL.*
+slprj/

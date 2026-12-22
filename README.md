@@ -12,6 +12,8 @@ Surface EMG from five arm muscles drives a computer mouse: up, down, left, right
 | `firmware/tests/` | Test sketches: read all pins as volts, test one channel at a time. |
 | `hardware/` | KiCad schematic of all five channels (Rev D) and a PDF of it. |
 | `docs/` | Firmware flowchart, signals-and-systems figures, control block diagrams, bench results. |
+| `model_3d/` | True-scale Blender model of the full setup, renders and a fly-through (added 22 Dec 2026, after the demo). |
+| `analysis/` | Signals and systems, control and Monte Carlo on the final values, with animations (added 22 Dec 2026, after the demo). |
 
 ## Channels (firmware order)
 
@@ -33,6 +35,31 @@ Surface EMG from five arm muscles drives a computer mouse: up, down, left, right
 ## How the firmware works
 
 Every 10 ms each channel is read (one discarded read, then 8 averaged), its rest level is subtracted, and it is smoothed with an exponential moving average. Each channel is divided by that muscle's own recent best squeeze, so all five share a 0 to 1 scale. The strongest channel above the on threshold wins, with hysteresis (on 0.35, off 0.20). The biceps channel presses the button after 40 ms; the others move the cursor at a speed proportional to the squeeze. See `docs/firmware_flowchart.png`.
+
+## 3D model and analysis (added 22 Dec 2026, after the demo)
+
+![Camera flight from the bench to the shoulder](model_3d/renders/flythrough.gif)
+
+A tidy three-board version of the setup at true scale. Details and wiring check: [`model_3d/`](model_3d/README.md).
+
+![One squeeze travelling through the channel](analysis/animations/01_signal_path.gif)
+
+![Five muscles moving the cursor](analysis/animations/04_five_muscles_cursor.gif)
+
+Everything in [`analysis/`](analysis/README.md) is simulation of the final circuit and firmware.
+
+| Result | Nominal | 99 % of 10,000 random builds |
+|---|---|---|
+| Gain at 100 Hz | 920 | 891 to 949 |
+| Low corner | 16.8 Hz | 15.2 to 18.6 Hz |
+| High corner | 486 Hz | 455 to 516 Hz |
+
+| | |
+|---|---|
+| ![Monte Carlo](analysis/animations/02_monte_carlo.gif) | ![Driven right leg gain](analysis/animations/03_driven_right_leg_gain.gif) |
+| ![Smoothing](analysis/animations/05_smoothing_convolution.gif) | ![User in the loop](analysis/animations/06_user_in_the_loop.gif) |
+
+![Five-channel block diagram](analysis/simulink/five_channels.png)
 
 ## Safety
 

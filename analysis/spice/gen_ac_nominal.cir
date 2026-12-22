@@ -1,0 +1,40 @@
+* ac_nominal: one channel, Rev D
+.param vC1=1e-06
+.param vC10=2e-10
+.param vC19=1e-06
+.param vC2=2.2e-09
+.param vC20=1e-07
+.param vC3=4.7e-08
+.param vC4=1e-09
+.param vC5=1e-08
+.param vC8=1e-11
+.param vC9=1e-11
+.param vR1a=220000
+.param vR1b=220000
+.param vR21=10000
+.param vR22=10000
+.param vR23=220000
+.param vR24=220000
+.param vR25=220000
+.param vR26=220000
+.param vR27=220000
+.param vR2a=220000
+.param vR2b=220000
+.param vR3=9100
+.param vR4=120000
+.param vR5=10000
+.param vR6=120000
+.param vR7=15000
+.param vR8=33000
+.param gina=5.94 cstray=10p vos2=0 vos3=0 vos4=0 vos5=0
+.include channel_revD.inc
+Vsig ep_e em_e DC 0 AC 1
+Vcm em_e 0 0
+.ac dec 100 0.5 100k
+.control
+set wr_singlescale
+run
+wrdata out/ac_nominal.txt vm(ina) vm(s2o) vm(lpo)
+quit
+.endc
+.end

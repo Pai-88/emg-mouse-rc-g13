@@ -1,0 +1,9 @@
+Gain at 100 Hz: H(s) 919.9, ngspice 919.8. Passband (-3 dB re 100 Hz) 16.8 to 486 Hz. Largest H(s) to ngspice difference below 2 kHz: 0.05 dB
+Poles (Hz): -296.3+460.0j, -296.3-460.0j, -882.2+0.0j, -602.9+0.0j, -17.5+0.0j
+Burst: electrodes 0.81 mV rms, LPO 0.58 V rms, A0 0.91 V mean
+Firmware smoothing: pole z = 0.92, time constant 120 ms, corner 1.33 Hz. Analogue envelope at 50 Hz -22.9 dB, at 100 Hz -29.0 dB
+Firmware: right (inner forearm) squeeze recognised 100% of the active time, after 80 ms; cursor moved (+1649, +0) px
+Firmware: up (side of shoulder) squeeze recognised 100% of the active time, after 130 ms; cursor moved (+1, +1189) px
+Firmware: left (outer forearm) squeeze recognised 100% of the active time, after 190 ms; cursor moved (-1006, +0) px
+Firmware: down (triceps) squeeze recognised 100% of the active time, after 80 ms; cursor moved (+0, -1333) px
+Firmware: click (biceps) squeeze recognised 100% of the active time, after 150 ms; cursor moved (+0, -1) px
