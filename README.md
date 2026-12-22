@@ -22,7 +22,7 @@ Surface EMG from five arm muscles drives a computer mouse: up, down, left, right
 | A0 | Left click | Biceps |
 | A1 | Cursor right | Wrist flexors |
 | A2 | Cursor left | Wrist extensors |
-| A3 | Cursor up | Trapezius |
+| A3 | Cursor up | Side of shoulder (middle deltoid) |
 | A4 | Cursor down | Triceps |
 
 ## Using the firmware
