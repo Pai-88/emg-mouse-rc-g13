@@ -11,7 +11,7 @@ Surface EMG from five arm muscles drives a computer mouse: up, down, left, right
 | `firmware/EMG_Mouse/` | Demo firmware (Arduino IDE sketch). The commit history shows each version from 2 channels to the final 5-channel version. |
 | `firmware/tests/` | Test sketches: read all pins as volts, test one channel at a time. |
 | `hardware/` | KiCad schematic of all five channels (Rev D) and a PDF of it. |
-| `docs/` | Firmware flowchart, signals-and-systems figures, control block diagrams (updated to the final firmware 22 Dec 2026), bench results. |
+| `docs/` | Firmware flowchart, signals-and-systems figures and control block diagrams (both updated to the final firmware 22 Dec 2026), bench results. |
 | `model_3d/` | True-scale Blender model of the full setup, renders and a fly-through (added 22 Dec 2026, after the demo). |
 | `analysis/` | Signals and systems, control and Monte Carlo on the final values, with animations (added 22 Dec 2026, after the demo). |
 
